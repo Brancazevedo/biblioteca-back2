@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topo">
+    <h1>Biblioteca</h1>
+    <nav class="abas">
+        <button type="button" class="aba ativa" data-aba="livros">Livros</button>
+        <button type="button" class="aba" data-aba="autores">Autores</button>
+    </nav>
+</header>
+
+<main>
+    <!-- LIVROS -->
+    <section id="secao-livros">
+        <div class="barra">
+            <input type="search" id="busca-titulo" placeholder="Buscar livro por título…" aria-label="Buscar livro por título">
+            <div class="grupo">
+                <button type="button" id="btn-exportar" class="btn secundario">Exportar JSON</button>
+                <button type="button" id="btn-novo-livro" class="btn primario">Novo livro</button>
+            </div>
+        </div>
+        <div class="tabela-wrap">
+            <table>
+                <thead>
+                <tr><th>Título</th><th>ISBN</th><th>Ano</th><th>Autor</th><th class="col-acoes">Ações</th></tr>
+                </thead>
+                <tbody id="tbody-livros"></tbody>
+            </table>
+            <p id="vazio-livros" class="vazio" hidden>Nenhum livro encontrado.</p>
+        </div>
+    </section>
+
+    <!-- AUTORES -->
+    <section id="secao-autores" hidden>
+        <div class="barra">
+            <h2>Autores</h2>
+            <button type="button" id="btn-novo-autor" class="btn primario">Novo autor</button>
+        </div>
+        <div class="tabela-wrap">
+            <table>
+                <thead>
+                <tr><th>Nome</th><th>Nacionalidade</th><th>Livros</th><th class="col-acoes">Ações</th></tr>
+                </thead>
+                <tbody id="tbody-autores"></tbody>
+            </table>
+            <p id="vazio-autores" class="vazio" hidden>Nenhum autor cadastrado.</p>
+        </div>
+    </section>
+</main>
+
+<!-- Diálogo: livro -->
+<dialog id="dlg-livro">
+    <form id="form-livro" novalidate>
+        <h3 id="dlg-livro-titulo">Novo livro</h3>
+        <input type="hidden" id="livro-id">
+
+        <label for="livro-titulo">Título</label>
+        <input type="text" id="livro-titulo" maxlength="200" autocomplete="off">
+
+        <label for="livro-isbn">ISBN</label>
+        <input type="text" id="livro-isbn" placeholder="978-0-451-52493-5" autocomplete="off">
+
+        <label for="livro-ano">Ano de publicação</label>
+        <input type="number" id="livro-ano" min="1" step="1">
+
+        <label for="livro-autor">Autor</label>
+        <select id="livro-autor"></select>
+
+        <div id="erro-livro" class="erro" role="alert" hidden></div>
+
+        <div class="rodape-dlg">
+            <button type="button" class="btn secundario" data-fechar="dlg-livro">Cancelar</button>
+            <button type="submit" class="btn primario">Salvar</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Diálogo: autor -->
+<dialog id="dlg-autor">
+    <form id="form-autor" novalidate>
+        <h3 id="dlg-autor-titulo">Novo autor</h3>
+        <input type="hidden" id="autor-id">
+
+        <label for="autor-nome">Nome</label>
+        <input type="text" id="autor-nome" maxlength="120" autocomplete="off">
+
+        <label for="autor-nacionalidade">Nacionalidade</label>
+        <input type="text" id="autor-nacionalidade" maxlength="60" autocomplete="off">
+
+        <div id="erro-autor" class="erro" role="alert" hidden></div>
+
+        <div class="rodape-dlg">
+            <button type="button" class="btn secundario" data-fechar="dlg-autor">Cancelar</button>
+            <button type="submit" class="btn primario">Salvar</button>
+        </div>
+    </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
